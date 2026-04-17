@@ -1,0 +1,456 @@
+import type { ExamDomain } from "@/data/notes";
+
+export interface Flashcard {
+  id: string;
+  front: string;
+  back: string;
+  tags?: string[];
+  domain?: ExamDomain;
+  relatedNoteSlug?: string;
+}
+
+export interface FlashcardDeck {
+  slug: string;
+  title: string;
+  summary: string;
+  topic?: string;
+  cards: Flashcard[];
+}
+
+export const decks: FlashcardDeck[] = [
+  /* ───────────────────────────────────────────────
+   * 1. CORE NUMBERS (30 cards)
+   * ─────────────────────────────────────────────── */
+  {
+    slug: "core-numbers",
+    title: "Con số cần thuộc",
+    summary: "Limits, sizes, durations hay bị hỏi.",
+    topic: "Foundations",
+    cards: [
+      { id: "n1", front: "What is the maximum Lambda timeout?", back: "15 minutes.", tags: ["lambda", "limits"], domain: 3, relatedNoteSlug: "lambda-serverless" },
+      { id: "n2", front: "What is the Lambda memory range?", back: "128 MB – 10,240 MB in 1 MB increments.", tags: ["lambda", "limits"], domain: 3, relatedNoteSlug: "lambda-serverless" },
+      { id: "n3", front: "Lambda deployment package size limits (zip / container image)?", back: "50 MB zipped, 250 MB unzipped, 10 GB container image.", tags: ["lambda", "limits"], domain: 3, relatedNoteSlug: "lambda-serverless" },
+      { id: "n4", front: "Lambda default concurrency and sync payload limits?", back: "1,000 concurrent executions; 6 MB sync request/response, 256 KB async.", tags: ["lambda", "limits"], domain: 3, relatedNoteSlug: "lambda-serverless" },
+      { id: "n5", front: "S3 maximum object size and multipart upload limits?", back: "5 TB max object; parts 5 MB – 5 GB, up to 10,000 parts.", tags: ["s3", "limits"], domain: 2, relatedNoteSlug: "s3-deep-dive" },
+      { id: "n6", front: "S3 request rate per prefix?", back: "3,500 PUT and 5,500 GET requests per second per prefix.", tags: ["s3", "performance"], domain: 3, relatedNoteSlug: "s3-deep-dive" },
+      { id: "n7", front: "S3 Standard-IA minimum storage duration and object size?", back: "30 days, 128 KB minimum.", tags: ["s3", "storage-class"], domain: 4, relatedNoteSlug: "s3-deep-dive" },
+      { id: "n8", front: "S3 Glacier Deep Archive minimum duration and retrieval times?", back: "180 days minimum; Standard 12 hours, Bulk 48 hours.", tags: ["s3", "glacier"], domain: 4, relatedNoteSlug: "s3-deep-dive" },
+      { id: "n9", front: "SQS maximum message size and retention range?", back: "256 KB; retention 1 minute – 14 days (default 4 days).", tags: ["sqs", "limits"], domain: 3, relatedNoteSlug: "messaging-sqs-sns-eventbridge" },
+      { id: "n10", front: "SQS FIFO throughput limits?", back: "300 TPS, 3,000 with batching, 70,000 in high-throughput mode.", tags: ["sqs", "fifo"], domain: 3, relatedNoteSlug: "messaging-sqs-sns-eventbridge" },
+      { id: "n11", front: "SQS visibility timeout range and default?", back: "0 seconds – 12 hours; default 30 seconds.", tags: ["sqs", "limits"], domain: 3, relatedNoteSlug: "messaging-sqs-sns-eventbridge" },
+      { id: "n12", front: "Kinesis Data Stream shard throughput?", back: "1 MB/s in, 2 MB/s out, 1,000 records/s in per shard.", tags: ["kinesis", "limits"], domain: 3, relatedNoteSlug: "streaming-kinesis" },
+      { id: "n13", front: "Kinesis Data Stream retention range?", back: "24 hours default, up to 365 days maximum.", tags: ["kinesis", "limits"], domain: 3, relatedNoteSlug: "streaming-kinesis" },
+      { id: "n14", front: "DynamoDB maximum item size?", back: "400 KB.", tags: ["dynamodb", "limits"], domain: 3, relatedNoteSlug: "dynamodb" },
+      { id: "n15", front: "DynamoDB transaction limits?", back: "100 items or 4 MB per transaction.", tags: ["dynamodb", "limits"], domain: 3, relatedNoteSlug: "dynamodb" },
+      { id: "n16", front: "EBS gp3 baseline and maximum performance?", back: "3,000 IOPS + 125 MB/s baseline; up to 16,000 IOPS / 1,000 MB/s.", tags: ["ebs", "performance"], domain: 3, relatedNoteSlug: "ebs-efs-fsx" },
+      { id: "n17", front: "EBS io2 Block Express maximum performance?", back: "256,000 IOPS, 4,000 MB/s, 64 TiB volume size.", tags: ["ebs", "performance"], domain: 3, relatedNoteSlug: "ebs-efs-fsx" },
+      { id: "n18", front: "Aurora storage auto-scaling range?", back: "10 GB up to 128 TB in 10 GB increments.", tags: ["aurora", "storage"], domain: 2, relatedNoteSlug: "rds-aurora" },
+      { id: "n19", front: "Maximum Aurora replicas in the same region?", back: "15 replicas.", tags: ["aurora", "ha"], domain: 2, relatedNoteSlug: "rds-aurora" },
+      { id: "n20", front: "Aurora Global Database maximum secondary regions?", back: "5 secondary regions.", tags: ["aurora", "global"], domain: 2, relatedNoteSlug: "aurora-internals" },
+      { id: "n21", front: "Aurora Backtrack maximum window?", back: "72 hours (MySQL-compatible only).", tags: ["aurora", "backtrack"], domain: 2, relatedNoteSlug: "aurora-internals" },
+      { id: "n22", front: "RDS automated backup retention range?", back: "0 – 35 days.", tags: ["rds", "backup"], domain: 2, relatedNoteSlug: "rds-aurora" },
+      { id: "n23", front: "EFS burst throughput rate?", back: "50 MB/s per TB of storage.", tags: ["efs", "performance"], domain: 3, relatedNoteSlug: "ebs-efs-fsx" },
+      { id: "n24", front: "API Gateway REST API default throttle limits?", back: "10,000 requests/second per region, 5,000 burst.", tags: ["api-gateway", "limits"], domain: 3, relatedNoteSlug: "lambda-serverless" },
+      { id: "n25", front: "API Gateway integration timeout?", back: "29 seconds (up to 5 minutes for private integrations).", tags: ["api-gateway", "limits"], domain: 3, relatedNoteSlug: "lambda-serverless" },
+      { id: "n26", front: "Step Functions Standard vs Express maximum duration?", back: "Standard: 1 year; Express: 5 minutes.", tags: ["step-functions", "limits"], domain: 3, relatedNoteSlug: "step-functions-orchestration" },
+      { id: "n27", front: "NAT Gateway bandwidth?", back: "5 Gbps burst, scales up to 100 Gbps.", tags: ["nat", "networking"], domain: 3, relatedNoteSlug: "vpc-deep-dive" },
+      { id: "n28", front: "ALB target groups and listener rules limits?", back: "100 target groups per ALB, 100 rules per listener.", tags: ["alb", "limits"], domain: 2, relatedNoteSlug: "auto-scaling-elb" },
+      { id: "n29", front: "Route 53 records per hosted zone?", back: "10,000 (soft limit).", tags: ["route53", "limits"], domain: 2, relatedNoteSlug: "dns-cdn-edge" },
+      { id: "n30", front: "EC2 Spread Placement Group max instances per AZ?", back: "7 instances per AZ.", tags: ["ec2", "placement-group"], domain: 2, relatedNoteSlug: "ec2-essentials" },
+      { id: "n31", front: "CloudFront maximum TTL and default TTL?", back: "Max TTL: 365 days. Default TTL: 24 hours. Minimum TTL: 0 seconds.", tags: ["cloudfront", "cache"], domain: 3, relatedNoteSlug: "cloudfront-deep-dive" },
+      { id: "n32", front: "DynamoDB Global Tables maximum regions?", back: "Up to 5 replica tables across different AWS regions. Active-active with eventual consistency.", tags: ["dynamodb", "global"], domain: 2, relatedNoteSlug: "dynamodb" },
+      { id: "n33", front: "ElastiCache Redis max nodes per cluster (cluster mode enabled)?", back: "Up to 500 nodes (250 shards × 2 replicas, or other combinations).", tags: ["elasticache", "limits"], domain: 3, relatedNoteSlug: "elasticache-memorydb" },
+      { id: "n34", front: "Direct Connect bandwidth options?", back: "Dedicated: 1, 10, or 100 Gbps. Hosted: 50 Mbps to 10 Gbps.", tags: ["direct-connect", "bandwidth"], domain: 2, relatedNoteSlug: "vpc-deep-dive" },
+      { id: "n35", front: "SNS message size and subscribers per topic?", back: "256 KB message. Up to 12,500,000 subscriptions per topic. 100,000 topics per account.", tags: ["sns", "limits"], domain: 3, relatedNoteSlug: "messaging-sqs-sns-eventbridge" },
+      { id: "n36", front: "EventBridge event size limit?", back: "256 KB per event.", tags: ["eventbridge", "limits"], domain: 3, relatedNoteSlug: "messaging-sqs-sns-eventbridge" },
+      { id: "n37", front: "VPC max subnets per VPC?", back: "200 subnets per VPC (soft limit).", tags: ["vpc", "limits"], domain: 2, relatedNoteSlug: "vpc-deep-dive" },
+      { id: "n38", front: "Security Group rules limit?", back: "60 inbound + 60 outbound rules per SG. Up to 5 SGs per ENI. Can be increased.", tags: ["sg", "limits"], domain: 1, relatedNoteSlug: "vpc-deep-dive" },
+      { id: "n39", front: "Lambda /tmp storage range?", back: "512 MB default, configurable up to 10 GB.", tags: ["lambda", "storage"], domain: 3, relatedNoteSlug: "lambda-serverless" },
+      { id: "n40", front: "RDS max storage for different engines?", back: "MySQL/MariaDB/PostgreSQL/Oracle: 64 TB. SQL Server: 16 TB.", tags: ["rds", "storage"], domain: 2, relatedNoteSlug: "rds-aurora" },
+      { id: "n41", front: "CloudFormation stack resource limit?", back: "500 resources per stack. Use nested stacks for larger deployments.", tags: ["cloudformation", "limits"], domain: 2, relatedNoteSlug: "well-architected-framework" },
+      { id: "n42", front: "WAF rate-based rule minimum rate?", back: "100 requests per 5-minute period (minimum threshold).", tags: ["waf", "limits"], domain: 1, relatedNoteSlug: "cloudfront-deep-dive" },
+      { id: "n43", front: "ECS Fargate task CPU and memory ranges?", back: "CPU: 0.25 – 16 vCPU. Memory: 0.5 – 120 GB. Specific valid combinations only.", tags: ["fargate", "limits"], domain: 3, relatedNoteSlug: "containers-ecs-eks-fargate" },
+      { id: "n44", front: "S3 bucket limit per account?", back: "100 buckets per account (soft limit, can request increase to 1,000).", tags: ["s3", "limits"], domain: 2, relatedNoteSlug: "s3-deep-dive" },
+      { id: "n45", front: "KMS API request rate?", back: "Shared quota varies by operation: 5,500–30,000 requests/second per region depending on key type and operation.", tags: ["kms", "limits"], domain: 1, relatedNoteSlug: "encryption-kms" },
+    ],
+  },
+
+  /* ───────────────────────────────────────────────
+   * 2. SERVICE PICKS (30 cards)
+   * ─────────────────────────────────────────────── */
+  {
+    slug: "service-picks",
+    title: "Chọn service đúng",
+    summary: "Câu hỏi pattern → service nào phù hợp.",
+    topic: "Foundations",
+    cards: [
+      { id: "p1", front: "Static IP for TCP/UDP with fast regional failover?", back: "AWS Global Accelerator.", tags: ["global-accelerator", "networking"], domain: 3, relatedNoteSlug: "dns-cdn-edge" },
+      { id: "p2", front: "Content delivery with HTTPS, caching, and WAF integration?", back: "Amazon CloudFront.", tags: ["cloudfront", "cdn"], domain: 3, relatedNoteSlug: "cloudfront-deep-dive" },
+      { id: "p3", front: "Multi-AZ NFS shared across multiple Linux EC2 instances?", back: "Amazon EFS.", tags: ["efs", "storage"], domain: 2, relatedNoteSlug: "ebs-efs-fsx" },
+      { id: "p4", front: "SMB file share with Active Directory integration?", back: "Amazon FSx for Windows File Server.", tags: ["fsx", "windows"], domain: 2, relatedNoteSlug: "ebs-efs-fsx" },
+      { id: "p5", front: "HPC/ML high-throughput file system with S3 integration?", back: "Amazon FSx for Lustre.", tags: ["fsx", "hpc"], domain: 3, relatedNoteSlug: "ebs-efs-fsx" },
+      { id: "p6", front: "Message queue with strict ordering and deduplication?", back: "Amazon SQS FIFO.", tags: ["sqs", "fifo"], domain: 2, relatedNoteSlug: "messaging-sqs-sns-eventbridge" },
+      { id: "p7", front: "Fan-out one event to multiple SQS queues or Lambda functions?", back: "Amazon SNS (supports FIFO-SNS → FIFO-SQS).", tags: ["sns", "fanout"], domain: 2, relatedNoteSlug: "messaging-sqs-sns-eventbridge" },
+      { id: "p8", front: "Event routing to multiple targets including SaaS integrations?", back: "Amazon EventBridge.", tags: ["eventbridge", "event-driven"], domain: 2, relatedNoteSlug: "messaging-sqs-sns-eventbridge" },
+      { id: "p9", front: "Stream replay with multiple consumers and offset tracking?", back: "Amazon Kinesis Data Streams.", tags: ["kinesis", "streaming"], domain: 3, relatedNoteSlug: "streaming-kinesis" },
+      { id: "p10", front: "Lift-and-shift JMS/AMQP message broker?", back: "Amazon MQ.", tags: ["mq", "migration"], domain: 2, relatedNoteSlug: "messaging-sqs-sns-eventbridge" },
+      { id: "p11", front: "Key-value store with single-digit millisecond latency and DAX caching?", back: "Amazon DynamoDB (+ DAX).", tags: ["dynamodb", "dax"], domain: 3, relatedNoteSlug: "dynamodb" },
+      { id: "p12", front: "Immutable, cryptographically verifiable audit ledger?", back: "Amazon QLDB.", tags: ["qldb", "audit"], domain: 1, relatedNoteSlug: "dynamodb" },
+      { id: "p13", front: "Graph database for fraud detection or social networks?", back: "Amazon Neptune.", tags: ["neptune", "graph"], domain: 3, relatedNoteSlug: "dynamodb" },
+      { id: "p14", front: "Time-series database for IoT metrics?", back: "Amazon Timestream.", tags: ["timestream", "iot"], domain: 3, relatedNoteSlug: "dynamodb" },
+      { id: "p15", front: "Petabyte-scale data warehouse with SQL analytics?", back: "Amazon Redshift.", tags: ["redshift", "analytics"], domain: 3, relatedNoteSlug: "dynamodb" },
+      { id: "p16", front: "Query S3 data directly with SQL without loading?", back: "Amazon Athena (or Redshift Spectrum).", tags: ["athena", "serverless"], domain: 3, relatedNoteSlug: "s3-deep-dive" },
+      { id: "p17", front: "Serverless managed ETL service?", back: "AWS Glue.", tags: ["glue", "etl"], domain: 3, relatedNoteSlug: "s3-deep-dive" },
+      { id: "p18", front: "Hybrid DNS: on-premises resolves names in VPC?", back: "Route 53 Resolver Inbound Endpoint.", tags: ["route53", "hybrid-dns"], domain: 1, relatedNoteSlug: "route53-resolver-hybrid-dns" },
+      { id: "p19", front: "Hybrid DNS: VPC resolves on-premises domain names?", back: "Route 53 Resolver Outbound Endpoint + Forwarding Rule.", tags: ["route53", "hybrid-dns"], domain: 1, relatedNoteSlug: "route53-resolver-hybrid-dns" },
+      { id: "p20", front: "Multi-site active/active DR with SQL database?", back: "Aurora Global Database (with write forwarding).", tags: ["aurora", "dr"], domain: 2, relatedNoteSlug: "aurora-internals" },
+      { id: "p21", front: "Cheapest DR strategy with RTO of several hours?", back: "Backup & Restore (AWS Backup + snapshots).", tags: ["dr", "cost"], domain: 4, relatedNoteSlug: "dr-strategies" },
+      { id: "p22", front: "Connect multiple VPCs and on-premises at scale?", back: "AWS Transit Gateway.", tags: ["tgw", "networking"], domain: 2, relatedNoteSlug: "vpc-deep-dive" },
+      { id: "p23", front: "Compliance-dedicated hardware with BYOL Oracle licensing?", back: "EC2 Dedicated Host.", tags: ["ec2", "compliance"], domain: 1, relatedNoteSlug: "ec2-essentials" },
+      { id: "p24", front: "Batch stateless workload up to 90% cheaper, tolerates interruption?", back: "EC2 Spot Instances / Spot Fleet.", tags: ["ec2", "spot"], domain: 4, relatedNoteSlug: "ec2-essentials" },
+      { id: "p25", front: "AWS-native serverless container orchestration?", back: "Amazon ECS on Fargate.", tags: ["ecs", "fargate"], domain: 3, relatedNoteSlug: "containers-ecs-eks-fargate" },
+      { id: "p26", front: "Standard Kubernetes, multi-cloud portable, no node management?", back: "Amazon EKS on Fargate.", tags: ["eks", "fargate"], domain: 3, relatedNoteSlug: "containers-ecs-eks-fargate" },
+      { id: "p27", front: "Configuration drift detection and compliance checking?", back: "AWS Config (Rules + auto-remediation).", tags: ["config", "compliance"], domain: 1, relatedNoteSlug: "observability" },
+      { id: "p28", front: "Audit all API calls across an AWS account?", back: "AWS CloudTrail.", tags: ["cloudtrail", "audit"], domain: 1, relatedNoteSlug: "observability" },
+      { id: "p29", front: "Centralize logs from multiple accounts?", back: "CloudWatch Logs cross-account + Organization Trail to central S3.", tags: ["cloudwatch", "multi-account"], domain: 1, relatedNoteSlug: "observability" },
+      { id: "p30", front: "Reduce Internet egress cost for AWS API calls from private subnets?", back: "VPC Interface Endpoint (PrivateLink) / Gateway Endpoint (S3, DynamoDB).", tags: ["endpoint", "cost"], domain: 4, relatedNoteSlug: "vpc-deep-dive" },
+    ],
+  },
+
+  /* ───────────────────────────────────────────────
+   * 3. SECURITY CONCEPTS (20 cards)
+   * ─────────────────────────────────────────────── */
+  {
+    slug: "security-concepts",
+    title: "Security & IAM concepts",
+    summary: "Policy, encryption, identity.",
+    topic: "Security",
+    cards: [
+      { id: "s1", front: "What is the IAM policy evaluation order?", back: "Default Deny → Explicit Deny overrides all → SCP/Boundary/Session must allow → (Identity OR Resource) Allow → Final Allow.", tags: ["iam", "policy"], domain: 1, relatedNoteSlug: "iam-identity" },
+      { id: "s2", front: "What is a Service Control Policy (SCP)?", back: "An Organizations policy that limits the maximum permissions for accounts/OUs. It does NOT grant permissions, only filters.", tags: ["scp", "organizations"], domain: 1, relatedNoteSlug: "organizations-control-tower" },
+      { id: "s3", front: "How does a Permission Boundary differ from an SCP?", back: "Boundary is attached to a user/role; SCP is attached to an OU/account. Both set an upper-bound on permissions.", tags: ["iam", "boundary"], domain: 1, relatedNoteSlug: "iam-identity" },
+      { id: "s4", front: "When do you use a Session Policy?", back: "Passed via AssumeRole to temporarily narrow permissions for a single session.", tags: ["iam", "sts"], domain: 1, relatedNoteSlug: "iam-identity" },
+      { id: "s5", front: "KMS key policy vs IAM policy — which takes precedence?", back: "Key policy is the ROOT authority. If the key policy doesn't allow a principal, IAM policy alone cannot grant access. Best practice: key policy allows root account, then IAM delegates.", tags: ["kms", "policy"], domain: 1, relatedNoteSlug: "kms-advanced" },
+      { id: "s6", front: "KMS automatic key rotation schedule?", back: "AWS managed keys: every year. Customer managed keys: opt-in, every year (or 90–2,555 days).", tags: ["kms", "rotation"], domain: 1, relatedNoteSlug: "encryption-kms" },
+      { id: "s7", front: "Do Multi-Region KMS keys share the same key policy?", back: "NO. They share the same key material, but policies must be configured independently per region.", tags: ["kms", "multi-region"], domain: 1, relatedNoteSlug: "kms-advanced" },
+      { id: "s8", front: "S3 server-side encryption options?", back: "SSE-S3 (AES-256, AWS-managed), SSE-KMS (KMS CMK), SSE-C (customer-provided key), DSSE-KMS (double-layer encryption).", tags: ["s3", "encryption"], domain: 1, relatedNoteSlug: "encryption-kms" },
+      { id: "s9", front: "What does S3 Block Public Access override?", back: "It overrides both bucket policies and ACLs that grant public access.", tags: ["s3", "security"], domain: 1, relatedNoteSlug: "s3-deep-dive" },
+      { id: "s10", front: "VPC Endpoint types for S3 and DynamoDB?", back: "Gateway Endpoint (free). Other services use Interface Endpoint (PrivateLink, paid).", tags: ["endpoint", "vpc"], domain: 1, relatedNoteSlug: "vpc-deep-dive" },
+      { id: "s11", front: "Secrets Manager vs SSM Parameter Store?", back: "Secrets Manager: auto-rotation via Lambda, $0.40/secret/month. Parameter Store: cheaper (SecureString free tier), no native rotation.", tags: ["secrets", "ssm"], domain: 1, relatedNoteSlug: "encryption-kms" },
+      { id: "s12", front: "Cognito User Pool vs Identity Pool?", back: "User Pool: authentication (sign-up/in, JWT tokens). Identity Pool: authorization — exchanges tokens for temporary IAM credentials.", tags: ["cognito", "identity"], domain: 1, relatedNoteSlug: "iam-identity" },
+      { id: "s13", front: "Where can AWS WAF be deployed?", back: "CloudFront, ALB, API Gateway, AppSync, Cognito User Pool. NOT on NLB.", tags: ["waf", "security"], domain: 1, relatedNoteSlug: "cloudfront-deep-dive" },
+      { id: "s14", front: "What does AWS Shield Advanced provide?", back: "DDoS protection L3/L4 + L7 (via WAF), 24/7 DDoS Response Team, cost protection, ~$3,000/month.", tags: ["shield", "ddos"], domain: 1, relatedNoteSlug: "dns-cdn-edge" },
+      { id: "s15", front: "GuardDuty data sources?", back: "CloudTrail logs, VPC Flow Logs, DNS logs (+ EKS audit, S3 data events, Malware Protection).", tags: ["guardduty", "threat"], domain: 1, relatedNoteSlug: "observability" },
+      { id: "s16", front: "What does Amazon Macie do?", back: "Discovers PII and sensitive data in S3 buckets using machine learning.", tags: ["macie", "data-protection"], domain: 1, relatedNoteSlug: "s3-deep-dive" },
+      { id: "s17", front: "What does Amazon Inspector scan?", back: "EC2 instances, ECR container images, and Lambda functions for CVEs and network reachability issues.", tags: ["inspector", "vulnerability"], domain: 1, relatedNoteSlug: "observability" },
+      { id: "s18", front: "AWS Config Rules vs CloudTrail?", back: "Config: evaluates resource state compliance. CloudTrail: records API call audit trail.", tags: ["config", "cloudtrail"], domain: 1, relatedNoteSlug: "observability" },
+      { id: "s19", front: "STS GetFederationToken vs AssumeRole?", back: "GetFederationToken: IAM user gets temp credentials (1h–36h). AssumeRole: assumes a role via trust policy (15min–12h).", tags: ["sts", "federation"], domain: 1, relatedNoteSlug: "iam-identity" },
+      { id: "s20", front: "What does IAM Access Analyzer detect?", back: "Resources shared publicly or cross-account: S3, KMS, IAM roles, Secrets Manager, Lambda, SQS.", tags: ["access-analyzer", "security"], domain: 1, relatedNoteSlug: "iam-identity" },
+      { id: "s21", front: "What is AWS Security Hub?", back: "Centralized security findings dashboard. Aggregates from GuardDuty, Inspector, Macie, Firewall Manager, IAM Access Analyzer. Runs automated compliance checks (CIS, PCI DSS).", tags: ["security-hub", "compliance"], domain: 1, relatedNoteSlug: "observability" },
+      { id: "s22", front: "AWS CloudHSM vs KMS?", back: "CloudHSM: dedicated FIPS 140-2 Level 3 hardware, you manage keys. KMS: shared multi-tenant, FIPS 140-2 Level 2, AWS manages infrastructure. CloudHSM for strict compliance.", tags: ["cloudhsm", "kms"], domain: 1, relatedNoteSlug: "encryption-kms" },
+      { id: "s23", front: "What is AWS Firewall Manager?", back: "Centrally manage WAF rules, Shield Advanced, Security Groups, Network Firewall, and Route 53 Resolver DNS Firewall across all accounts in an Organization.", tags: ["firewall-manager", "organizations"], domain: 1, relatedNoteSlug: "organizations-control-tower" },
+      { id: "s24", front: "IAM Identity Center (SSO) purpose?", back: "Single sign-on for multiple AWS accounts and business applications. Supports SAML 2.0, built-in identity store, or external IdP (AD, Okta).", tags: ["sso", "identity"], domain: 1, relatedNoteSlug: "iam-identity" },
+      { id: "s25", front: "What is the confused deputy problem?", back: "A less-privileged entity tricks a more-privileged service into performing actions. Mitigated by using sts:ExternalId condition in cross-account role trust policies.", tags: ["iam", "cross-account"], domain: 1, relatedNoteSlug: "iam-identity" },
+    ],
+  },
+
+  /* ───────────────────────────────────────────────
+   * 4. NETWORKING DEEP (15 cards)
+   * ─────────────────────────────────────────────── */
+  {
+    slug: "networking-deep",
+    title: "Networking patterns",
+    summary: "VPC, TGW, DNS, endpoint.",
+    topic: "Networking",
+    cards: [
+      { id: "net1", front: "Internet Gateway vs NAT Gateway?", back: "IGW: enables inbound + outbound public Internet access. NAT GW: egress-only for instances in private subnets.", tags: ["igw", "nat"], domain: 2, relatedNoteSlug: "vpc-deep-dive" },
+      { id: "net2", front: "When do you use an Egress-only Internet Gateway?", back: "For IPv6 egress-only traffic — allows outbound but blocks inbound.", tags: ["ipv6", "egress"], domain: 2, relatedNoteSlug: "vpc-deep-dive" },
+      { id: "net3", front: "Is VPC Peering transitive?", back: "NO. A↔B and B↔C does NOT allow A↔C. Each pair needs its own peering.", tags: ["peering", "vpc"], domain: 2, relatedNoteSlug: "vpc-deep-dive" },
+      { id: "net4", front: "What can Transit Gateway attach to?", back: "VPCs, VPN connections, Direct Connect Gateway, TGW peering (cross-region), and Connect (GRE/BGP).", tags: ["tgw", "connectivity"], domain: 2, relatedNoteSlug: "vpc-deep-dive" },
+      { id: "net5", front: "What problem does AWS PrivateLink solve?", back: "Exposes a service via NLB + Endpoint Service so consumers create an Interface Endpoint in their VPC — no peering or IGW needed.", tags: ["privatelink", "endpoint"], domain: 1, relatedNoteSlug: "vpc-deep-dive" },
+      { id: "net6", front: "List all Route 53 routing policies.", back: "Simple, Failover, Weighted, Latency, Geolocation, Geoproximity, Multi-value, IP-based.", tags: ["route53", "dns"], domain: 2, relatedNoteSlug: "dns-cdn-edge" },
+      { id: "net7", front: "Alias record vs CNAME in Route 53?", back: "Alias: Route 53 native, free, works at zone apex, points to AWS resources. CNAME: cannot be used at zone apex, incurs charges.", tags: ["route53", "dns"], domain: 2, relatedNoteSlug: "dns-cdn-edge" },
+      { id: "net8", front: "What does CloudFront 'Redirect HTTP to HTTPS' viewer protocol do?", back: "Returns 301/302 redirect for HTTP viewer requests, forcing HTTPS. Prevents plaintext transmission.", tags: ["cloudfront", "tls"], domain: 1, relatedNoteSlug: "cloudfront-deep-dive" },
+      { id: "net9", front: "OAC vs OAI for CloudFront?", back: "OAC (new): supports SigV4, KMS encryption, cross-region S3. OAI (legacy): S3 only, limited features.", tags: ["cloudfront", "s3"], domain: 1, relatedNoteSlug: "cloudfront-deep-dive" },
+      { id: "net10", front: "CloudFront Functions vs Lambda@Edge?", back: "CF Functions: JavaScript only, sub-millisecond, Viewer events only, no network access. Lambda@Edge: full runtime (Node/Python), all 4 events, can call AWS SDK.", tags: ["cloudfront", "edge"], domain: 3, relatedNoteSlug: "cloudfront-deep-dive" },
+      { id: "net11", front: "ALB sticky session options?", back: "Duration-based cookie (AWSALB) or application-based custom cookie.", tags: ["alb", "session"], domain: 2, relatedNoteSlug: "auto-scaling-elb" },
+      { id: "net12", front: "Does NLB preserve client IP?", back: "Yes, natively. Both TCP passthrough and TLS listeners preserve the original client IP.", tags: ["nlb", "networking"], domain: 2, relatedNoteSlug: "auto-scaling-elb" },
+      { id: "net13", front: "How to prevent traffic from bypassing CloudFront to reach ALB directly?", back: "Add a custom secret header in CloudFront; configure ALB listener rule to only forward requests with that header.", tags: ["cloudfront", "alb", "security"], domain: 1, relatedNoteSlug: "cloudfront-deep-dive" },
+      { id: "net14", front: "Are NACLs stateful or stateless?", back: "Stateless — you must explicitly allow both inbound and outbound traffic.", tags: ["nacl", "security"], domain: 1, relatedNoteSlug: "vpc-deep-dive" },
+      { id: "net15", front: "Where can VPC Flow Logs be sent?", back: "CloudWatch Logs, S3, or Kinesis Data Firehose.", tags: ["flow-logs", "monitoring"], domain: 1, relatedNoteSlug: "vpc-deep-dive" },
+      { id: "net16", front: "Security Group vs NACL — key differences?", back: "SG: stateful, instance-level, allow rules only. NACL: stateless, subnet-level, allow + deny rules, evaluated by rule number.", tags: ["sg", "nacl"], domain: 1, relatedNoteSlug: "vpc-deep-dive" },
+      { id: "net17", front: "What is a Gateway Endpoint and which services support it?", back: "Route table entry that directs traffic to S3 or DynamoDB via AWS private network. Free of charge. No ENI needed.", tags: ["endpoint", "gateway"], domain: 1, relatedNoteSlug: "vpc-deep-dive" },
+      { id: "net18", front: "Interface Endpoint key characteristics?", back: "Creates an ENI in your subnet with a private IP. Supports most AWS services via PrivateLink. Costs per hour + per GB. Supports Security Groups.", tags: ["endpoint", "privatelink"], domain: 1, relatedNoteSlug: "vpc-deep-dive" },
+      { id: "net19", front: "Route 53 health check types?", back: "Endpoint health checks (HTTP/HTTPS/TCP), Calculated health checks (combine multiple), CloudWatch alarm-based health checks.", tags: ["route53", "health-check"], domain: 2, relatedNoteSlug: "dns-cdn-edge" },
+      { id: "net20", front: "What is Route 53 Traffic Flow?", back: "Visual editor for creating complex routing configurations. Uses traffic policies with versioning. Supports geoproximity with bias.", tags: ["route53", "traffic-flow"], domain: 2, relatedNoteSlug: "dns-cdn-edge" },
+      { id: "net21", front: "Global Accelerator vs CloudFront?", back: "GA: Layer 4 (TCP/UDP), static anycast IPs, no caching. CloudFront: Layer 7 (HTTP/S), caching, edge functions. GA for non-HTTP or IP-whitelisting.", tags: ["global-accelerator", "cloudfront"], domain: 3, relatedNoteSlug: "dns-cdn-edge" },
+      { id: "net22", front: "What is AWS Network Firewall?", back: "Managed stateful firewall for VPC. Supports IDS/IPS, domain filtering, protocol detection. Deployed in a firewall subnet with Gateway Load Balancer.", tags: ["firewall", "security"], domain: 1, relatedNoteSlug: "vpc-deep-dive" },
+      { id: "net23", front: "VPC CIDR block constraints?", back: "Primary CIDR: /16 to /28. Up to 5 secondary CIDRs. Cannot overlap with peered VPCs. IPv6: /56 fixed (AWS-assigned).", tags: ["vpc", "cidr"], domain: 2, relatedNoteSlug: "vpc-deep-dive" },
+      { id: "net24", front: "What is DNS64 and NAT64 in VPC?", back: "Enables IPv6-only instances to communicate with IPv4 services. DNS64 synthesizes AAAA records; NAT64 translates IPv6 to IPv4 via NAT Gateway.", tags: ["ipv6", "nat64"], domain: 2, relatedNoteSlug: "vpc-deep-dive" },
+      { id: "net25", front: "What is AWS Cloud WAN?", back: "Managed wide-area networking service. Build and manage a global network connecting VPCs, branches, and data centers through a central dashboard.", tags: ["cloud-wan", "networking"], domain: 2, relatedNoteSlug: "vpc-deep-dive" },
+      { id: "net26", front: "Elastic IP (EIP) key facts?", back: "Static public IPv4 address. Free when attached to a running instance. Charged when unattached or attached to stopped instance. Limit: 5 per region.", tags: ["eip", "networking"], domain: 2, relatedNoteSlug: "vpc-deep-dive" },
+      { id: "net27", front: "What is prefix list in VPC?", back: "A set of CIDR blocks that can be referenced in route tables and security groups. Managed prefix lists simplify rule management across accounts (RAM sharing).", tags: ["prefix-list", "vpc"], domain: 2, relatedNoteSlug: "vpc-deep-dive" },
+      { id: "net28", front: "NLB cross-zone load balancing?", back: "Disabled by default (unlike ALB). When enabled, distributes traffic evenly across all registered targets in all AZs. May incur cross-AZ data charges.", tags: ["nlb", "cross-zone"], domain: 2, relatedNoteSlug: "auto-scaling-elb" },
+      { id: "net29", front: "What is GWLB (Gateway Load Balancer)?", back: "Deploys and scales third-party virtual appliances (firewalls, IDS/IPS). Uses GENEVE protocol. Transparent bump-in-the-wire inspection.", tags: ["gwlb", "security"], domain: 1, relatedNoteSlug: "auto-scaling-elb" },
+      { id: "net30", front: "CloudFront geo-restriction?", back: "Whitelist or blacklist countries. Uses GeoIP database. Can also use WAF for more granular geo-blocking with custom rules.", tags: ["cloudfront", "geo"], domain: 1, relatedNoteSlug: "cloudfront-deep-dive" },
+    ],
+  },
+
+  /* ───────────────────────────────────────────────
+   * 5. COST OPTIMIZATION (10 cards)
+   * ─────────────────────────────────────────────── */
+  {
+    slug: "cost-optimization",
+    title: "Cost Optimization",
+    summary: "Tiết kiệm chi phí theo pricing model.",
+    topic: "Cost & Governance",
+    cards: [
+      { id: "c1", front: "Savings Plans vs Reserved Instances?", back: "Savings Plans are flexible across instance family/size/region (Compute SP) and cover Lambda & Fargate. RIs are fixed to specific attributes.", tags: ["pricing", "savings"], domain: 4, relatedNoteSlug: "cost-optimization" },
+      { id: "c2", front: "EC2 Spot Instance interruption notice?", back: "2 minutes.", tags: ["spot", "ec2"], domain: 4, relatedNoteSlug: "ec2-essentials" },
+      { id: "c3", front: "Recommended S3 Lifecycle transition path?", back: "Standard → IA after 30 days → Glacier Flexible after 90 days → Deep Archive after 180 days (adjust per requirements).", tags: ["s3", "lifecycle"], domain: 4, relatedNoteSlug: "s3-deep-dive" },
+      { id: "c4", front: "What is S3 Requester Pays?", back: "The requester pays for data transfer and request costs. Used for sharing public datasets.", tags: ["s3", "cost"], domain: 4, relatedNoteSlug: "s3-deep-dive" },
+      { id: "c5", front: "Cheapest data transfer option?", back: "Intra-AZ between Nitro instances: free. Cross-AZ: $0.01/GB. Internet out: ~$0.09/GB.", tags: ["data-transfer", "cost"], domain: 4, relatedNoteSlug: "cost-optimization" },
+      { id: "c6", front: "What does AWS Compute Optimizer recommend?", back: "Right-sizing for EC2, ASG, EBS volumes, Lambda functions, and ECS services.", tags: ["compute-optimizer", "rightsizing"], domain: 4, relatedNoteSlug: "cost-optimization" },
+      { id: "c7", front: "AWS Trusted Advisor check categories?", back: "Cost Optimization, Performance, Security, Fault Tolerance, Service Limits, Operational Excellence.", tags: ["trusted-advisor", "governance"], domain: 4, relatedNoteSlug: "cost-optimization" },
+      { id: "c8", front: "AWS Budgets types?", back: "Cost, Usage, RI/SP Utilization, RI/SP Coverage.", tags: ["budgets", "cost"], domain: 4, relatedNoteSlug: "cost-optimization" },
+      { id: "c9", front: "Why is NAT Gateway expensive and what are alternatives?", back: "$0.045/hr + $0.045/GB processed. Alternatives: VPC Endpoints for S3/DDB, consolidate NAT Gateways, NAT Instance for low bandwidth.", tags: ["nat", "cost"], domain: 4, relatedNoteSlug: "vpc-deep-dive" },
+      { id: "c10", front: "EBS Snapshot Archive pricing and constraints?", back: "~75% cheaper than standard snapshots; restore takes 24–72 hours, minimum 90-day retention.", tags: ["ebs", "snapshot"], domain: 4, relatedNoteSlug: "ebs-efs-fsx" },
+      { id: "c11", front: "S3 Intelligent-Tiering cost benefit?", back: "Automatically moves objects between access tiers (Frequent, Infrequent, Archive Instant, Archive, Deep Archive). No retrieval fees. Small monitoring fee per object.", tags: ["s3", "intelligent-tiering"], domain: 4, relatedNoteSlug: "s3-deep-dive" },
+      { id: "c12", front: "Reserved Instance payment options and savings?", back: "All Upfront (max savings ~72%), Partial Upfront (~60%), No Upfront (~40%). 1-year or 3-year terms.", tags: ["ri", "pricing"], domain: 4, relatedNoteSlug: "ec2-essentials" },
+      { id: "c13", front: "Compute Savings Plan vs EC2 Instance Savings Plan?", back: "Compute SP: flexible across EC2, Lambda, Fargate, any region/family. EC2 Instance SP: locked to instance family + region, deeper discount.", tags: ["savings-plan", "pricing"], domain: 4, relatedNoteSlug: "cost-optimization" },
+      { id: "c14", front: "AWS Cost Explorer features?", back: "Visualize cost and usage over time. Forecast future costs. Identify cost anomalies. RI/SP purchase recommendations. Granularity: monthly, daily, hourly.", tags: ["cost-explorer", "governance"], domain: 4, relatedNoteSlug: "cost-optimization" },
+      { id: "c15", front: "Data transfer pricing rules of thumb?", back: "Inbound: free. Same AZ: free (private IP). Cross-AZ: $0.01/GB each way. Cross-region: $0.02/GB. Internet out: tiered starting ~$0.09/GB.", tags: ["data-transfer", "pricing"], domain: 4, relatedNoteSlug: "cost-optimization" },
+      { id: "c16", front: "How to reduce CloudFront costs?", back: "Use Price Class (100/200/All) to limit edge locations. Compress content (gzip/brotli). Cache more at edge (longer TTL). Use Origin Shield.", tags: ["cloudfront", "cost"], domain: 4, relatedNoteSlug: "cloudfront-deep-dive" },
+      { id: "c17", front: "Lambda cost optimization tips?", back: "Right-size memory (use Power Tuning tool). Use ARM/Graviton2 (20% cheaper). Minimize cold starts. Batch process with SQS. Avoid over-provisioning concurrency.", tags: ["lambda", "cost"], domain: 4, relatedNoteSlug: "lambda-serverless" },
+      { id: "c18", front: "DynamoDB On-Demand vs Provisioned cost?", back: "On-Demand: ~6x more per request but zero capacity planning. Provisioned: cheaper for predictable workloads, supports auto-scaling and Reserved Capacity.", tags: ["dynamodb", "pricing"], domain: 4, relatedNoteSlug: "dynamodb" },
+      { id: "c19", front: "AWS Organizations consolidated billing benefit?", back: "Aggregate usage across accounts for volume discounts (S3, EC2). Share RI/SP benefits across accounts. Single payment method.", tags: ["organizations", "billing"], domain: 4, relatedNoteSlug: "organizations-control-tower" },
+      { id: "c20", front: "Cost Allocation Tags purpose?", back: "Tag resources to track costs by project, team, or environment. AWS-generated tags (aws:) + user-defined tags. Must be activated in Billing console.", tags: ["tags", "cost"], domain: 4, relatedNoteSlug: "cost-optimization" },
+    ],
+  },
+
+  /* ───────────────────────────────────────────────
+   * 6. OBSERVABILITY (30 cards)
+   * ─────────────────────────────────────────────── */
+  {
+    slug: "observability",
+    title: "Giám sát & Observability",
+    summary: "CloudWatch, CloudTrail, Config, X-Ray và các công cụ giám sát.",
+    topic: "Observability",
+    cards: [
+      { id: "obs-001", front: "What are the three pillars of observability on AWS?", back: "Metrics (CloudWatch Metrics), Logs (CloudWatch Logs), and Traces (AWS X-Ray).", tags: ["observability", "fundamentals"], domain: 2, relatedNoteSlug: "observability" },
+      { id: "obs-002", front: "CloudWatch Metrics default vs detailed monitoring interval?", back: "Default: 5 minutes. Detailed monitoring: 1 minute (extra cost).", tags: ["cloudwatch", "metrics"], domain: 2, relatedNoteSlug: "observability" },
+      { id: "obs-003", front: "CloudWatch custom metric minimum resolution?", back: "1 second (high-resolution metrics). Standard resolution is 60 seconds.", tags: ["cloudwatch", "metrics"], domain: 2, relatedNoteSlug: "observability" },
+      { id: "obs-004", front: "CloudWatch Logs key components?", back: "Log Groups → Log Streams → Log Events. Retention is configurable (1 day to 10 years or never expire).", tags: ["cloudwatch", "logs"], domain: 2, relatedNoteSlug: "observability" },
+      { id: "obs-005", front: "CloudWatch Logs Insights purpose?", back: "Interactive query language to search and analyze log data in CloudWatch Logs. Supports aggregations, filters, and visualizations.", tags: ["cloudwatch", "logs"], domain: 2, relatedNoteSlug: "observability" },
+      { id: "obs-006", front: "CloudWatch Metric Filter use case?", back: "Extracts metric data from log events using filter patterns. Example: count ERROR occurrences in application logs.", tags: ["cloudwatch", "logs"], domain: 2, relatedNoteSlug: "observability" },
+      { id: "obs-007", front: "CloudWatch Alarm states?", back: "OK, ALARM, INSUFFICIENT_DATA. Actions can trigger SNS, Auto Scaling, EC2 actions, or Systems Manager.", tags: ["cloudwatch", "alarms"], domain: 2, relatedNoteSlug: "observability" },
+      { id: "obs-008", front: "CloudWatch Composite Alarm purpose?", back: "Combines multiple alarms using AND/OR logic to reduce alarm noise and create sophisticated alerting.", tags: ["cloudwatch", "alarms"], domain: 2, relatedNoteSlug: "observability" },
+      { id: "obs-009", front: "CloudWatch Anomaly Detection feature?", back: "Uses ML to establish a baseline band for a metric. Alarms trigger when the metric falls outside the expected band.", tags: ["cloudwatch", "ml"], domain: 2, relatedNoteSlug: "observability" },
+      { id: "obs-010", front: "CloudWatch Agent vs built-in metrics?", back: "Built-in: CPU, network, disk I/O, status checks. Agent adds: memory utilization, disk space, custom app metrics, and OS-level logs.", tags: ["cloudwatch", "agent"], domain: 2, relatedNoteSlug: "observability" },
+      { id: "obs-011", front: "CloudWatch cross-account observability?", back: "Use CloudWatch cross-account sharing to view metrics, logs, and alarms from multiple accounts in a central monitoring account.", tags: ["cloudwatch", "multi-account"], domain: 1, relatedNoteSlug: "observability" },
+      { id: "obs-012", front: "CloudTrail event types?", back: "Management events (control plane, default on), Data events (S3 object/Lambda invoke, opt-in), Insight events (unusual API activity).", tags: ["cloudtrail", "events"], domain: 1, relatedNoteSlug: "observability" },
+      { id: "obs-013", front: "CloudTrail log delivery and integrity?", back: "Logs delivered to S3 within ~15 minutes. Enable log file validation for SHA-256 digest files to detect tampering.", tags: ["cloudtrail", "security"], domain: 1, relatedNoteSlug: "observability" },
+      { id: "obs-014", front: "CloudTrail Organization Trail?", back: "A single trail that logs events for all accounts in an AWS Organization to a central S3 bucket.", tags: ["cloudtrail", "organizations"], domain: 1, relatedNoteSlug: "observability" },
+      { id: "obs-015", front: "CloudTrail Lake purpose?", back: "Managed data lake for CloudTrail events. Enables SQL-based querying across accounts and regions for up to 7 years.", tags: ["cloudtrail", "analytics"], domain: 1, relatedNoteSlug: "observability" },
+      { id: "obs-016", front: "AWS Config core function?", back: "Records resource configuration changes over time and evaluates compliance against rules. Provides a configuration timeline.", tags: ["config", "compliance"], domain: 1, relatedNoteSlug: "observability" },
+      { id: "obs-017", front: "AWS Config Rules types?", back: "AWS Managed Rules (pre-built), Custom Rules (Lambda-backed or Guard policy). Evaluated on config change or periodically.", tags: ["config", "rules"], domain: 1, relatedNoteSlug: "observability" },
+      { id: "obs-018", front: "AWS Config Remediation?", back: "Auto-remediation via SSM Automation documents. Example: auto-enable S3 encryption when a non-compliant bucket is detected.", tags: ["config", "remediation"], domain: 1, relatedNoteSlug: "observability" },
+      { id: "obs-019", front: "AWS Config Aggregator?", back: "Collects Config data from multiple accounts and regions into a single aggregator account for centralized compliance view.", tags: ["config", "multi-account"], domain: 1, relatedNoteSlug: "observability" },
+      { id: "obs-020", front: "AWS X-Ray purpose?", back: "Distributed tracing service. Traces requests across microservices to identify bottlenecks, errors, and latency issues.", tags: ["xray", "tracing"], domain: 2, relatedNoteSlug: "observability" },
+      { id: "obs-021", front: "X-Ray key concepts?", back: "Segments (per service), Subsegments (downstream calls), Traces (end-to-end), Service Map (visual topology), Annotations (indexed key-value for filtering).", tags: ["xray", "concepts"], domain: 2, relatedNoteSlug: "observability" },
+      { id: "obs-022", front: "X-Ray sampling rules?", back: "Default: 1 request/second + 5% of additional requests. Custom rules can be configured per URL path, service, or HTTP method.", tags: ["xray", "sampling"], domain: 2, relatedNoteSlug: "observability" },
+      { id: "obs-023", front: "X-Ray integration with Lambda?", back: "Enable Active Tracing on the Lambda function. X-Ray SDK is optional for subsegments. No daemon needed — Lambda manages it.", tags: ["xray", "lambda"], domain: 2, relatedNoteSlug: "lambda-serverless" },
+      { id: "obs-024", front: "CloudWatch ServiceLens?", back: "Combines CloudWatch metrics, logs, and X-Ray traces into a single view for service-level health monitoring.", tags: ["cloudwatch", "xray"], domain: 2, relatedNoteSlug: "observability" },
+      { id: "obs-025", front: "CloudWatch Container Insights?", back: "Collects and aggregates metrics and logs from ECS, EKS, and Kubernetes clusters. Provides per-pod, per-task dashboards.", tags: ["cloudwatch", "containers"], domain: 2, relatedNoteSlug: "observability" },
+      { id: "obs-026", front: "EventBridge vs CloudWatch Events?", back: "EventBridge is the evolution of CloudWatch Events. Same underlying service but EventBridge adds schema registry, SaaS integration, and cross-account event buses.", tags: ["eventbridge", "events"], domain: 2, relatedNoteSlug: "messaging-sqs-sns-eventbridge" },
+      { id: "obs-027", front: "VPC Flow Logs vs CloudTrail vs Config — when to use each?", back: "Flow Logs: network traffic (IP-level). CloudTrail: API calls (who did what). Config: resource state changes (compliance).", tags: ["flow-logs", "cloudtrail", "config"], domain: 1, relatedNoteSlug: "observability" },
+      { id: "obs-028", front: "CloudWatch Synthetics (Canaries)?", back: "Configurable scripts that run on a schedule to monitor endpoints and APIs. Detect issues before users do. Uses headless Chromium.", tags: ["cloudwatch", "synthetics"], domain: 2, relatedNoteSlug: "observability" },
+      { id: "obs-029", front: "CloudWatch Evidently?", back: "Feature flags and A/B testing service. Safely launch features with controlled rollouts and measure impact with metrics.", tags: ["cloudwatch", "feature-flags"], domain: 2, relatedNoteSlug: "observability" },
+      { id: "obs-030", front: "AWS Health Dashboard vs Personal Health Dashboard?", back: "Service Health Dashboard: global AWS service status. Personal Health Dashboard (PHD): events affecting YOUR resources with proactive notifications.", tags: ["health", "monitoring"], domain: 2, relatedNoteSlug: "observability" },
+    ],
+  },
+
+  /* ───────────────────────────────────────────────
+   * 7. MIGRATION TOOLS (25 cards)
+   * ─────────────────────────────────────────────── */
+  {
+    slug: "migration-tools",
+    title: "Công cụ Migration",
+    summary: "DMS, Snow Family, DataSync, MGN và các dịch vụ di chuyển dữ liệu.",
+    topic: "Migration & DR",
+    cards: [
+      { id: "mig-001", front: "AWS DMS (Database Migration Service) purpose?", back: "Migrates databases to AWS with minimal downtime. Supports homogeneous and heterogeneous migrations. Source DB stays operational during migration.", tags: ["dms", "database"], domain: 2, relatedNoteSlug: "migration-services" },
+      { id: "mig-002", front: "DMS SCT (Schema Conversion Tool) when needed?", back: "Required for heterogeneous migrations (e.g., Oracle → Aurora PostgreSQL). Converts schema, stored procedures, and functions. Not needed for same-engine migrations.", tags: ["dms", "sct"], domain: 2, relatedNoteSlug: "migration-services" },
+      { id: "mig-003", front: "DMS replication instance role?", back: "An EC2 instance that runs replication tasks. Connects to source and target, performs data migration. Size it based on workload.", tags: ["dms", "replication"], domain: 2, relatedNoteSlug: "migration-services" },
+      { id: "mig-004", front: "DMS CDC (Change Data Capture)?", back: "Continuously replicates ongoing changes from source to target after initial full load. Enables near-zero downtime migration.", tags: ["dms", "cdc"], domain: 2, relatedNoteSlug: "migration-services" },
+      { id: "mig-005", front: "DMS supported targets?", back: "RDS, Aurora, DynamoDB, S3, Redshift, Kinesis Data Streams, DocumentDB, Neptune, OpenSearch, and more.", tags: ["dms", "targets"], domain: 2, relatedNoteSlug: "migration-services" },
+      { id: "mig-006", front: "AWS Snow Family devices and capacity?", back: "Snowcone: 8–14 TB. Snowball Edge Storage Optimized: 80 TB. Snowball Edge Compute Optimized: 42 TB + GPU. Snowmobile: 100 PB.", tags: ["snow", "data-transfer"], domain: 2, relatedNoteSlug: "migration-services" },
+      { id: "mig-007", front: "When to use Snow Family vs direct transfer?", back: "Rule of thumb: if transfer over network takes > 1 week, consider Snow Family. Also for edge computing in disconnected environments.", tags: ["snow", "migration"], domain: 2, relatedNoteSlug: "migration-services" },
+      { id: "mig-008", front: "Snowball Edge Storage Optimized use cases?", back: "Large-scale data migration, local storage for remote locations, data collection in harsh environments.", tags: ["snowball", "storage"], domain: 2, relatedNoteSlug: "migration-services" },
+      { id: "mig-009", front: "Snowball Edge Compute Optimized use cases?", back: "Edge computing, ML inference at the edge, processing data before shipping to AWS. Optional GPU for video analysis.", tags: ["snowball", "compute"], domain: 2, relatedNoteSlug: "migration-services" },
+      { id: "mig-010", front: "Snowcone use cases?", back: "Small, portable (4.5 lbs). Edge computing and data transfer in space-constrained environments. Can run EC2 instances and DataSync agent.", tags: ["snowcone", "edge"], domain: 2, relatedNoteSlug: "migration-services" },
+      { id: "mig-011", front: "AWS DataSync purpose?", back: "Online data transfer service for moving large amounts of data between on-premises storage and AWS (S3, EFS, FSx). Automated, fast, secure.", tags: ["datasync", "transfer"], domain: 2, relatedNoteSlug: "migration-services" },
+      { id: "mig-012", front: "DataSync vs Storage Gateway?", back: "DataSync: one-time or scheduled migration/sync. Storage Gateway: ongoing hybrid storage with local caching (File/Volume/Tape).", tags: ["datasync", "storage-gateway"], domain: 2, relatedNoteSlug: "migration-services" },
+      { id: "mig-013", front: "DataSync supported locations?", back: "NFS, SMB, HDFS, self-managed object storage → S3, EFS, FSx (Windows/Lustre/ONTAP/OpenZFS). Also S3 ↔ S3 cross-region.", tags: ["datasync", "protocols"], domain: 2, relatedNoteSlug: "migration-services" },
+      { id: "mig-014", front: "DataSync bandwidth and encryption?", back: "Up to 10 Gbps per task. Data encrypted in transit (TLS). Can throttle bandwidth to avoid impacting production.", tags: ["datasync", "performance"], domain: 2, relatedNoteSlug: "migration-services" },
+      { id: "mig-015", front: "AWS MGN (Application Migration Service) purpose?", back: "Lift-and-shift migration of servers to AWS. Automates conversion of source servers to run natively on AWS. Replaces CloudEndure Migration.", tags: ["mgn", "lift-shift"], domain: 2, relatedNoteSlug: "migration-services" },
+      { id: "mig-016", front: "MGN migration process?", back: "Install replication agent → continuous block-level replication → test launch → cutover launch. Minimal downtime.", tags: ["mgn", "process"], domain: 2, relatedNoteSlug: "migration-services" },
+      { id: "mig-017", front: "AWS Migration Hub purpose?", back: "Central place to track migration progress across multiple AWS migration tools (DMS, MGN, DataSync). Single pane of glass.", tags: ["migration-hub", "tracking"], domain: 2, relatedNoteSlug: "migration-services" },
+      { id: "mig-018", front: "AWS Transfer Family purpose?", back: "Managed SFTP, FTPS, FTP, and AS2 service backed by S3 or EFS. Migrate file transfer workflows without changing client applications.", tags: ["transfer-family", "sftp"], domain: 2, relatedNoteSlug: "migration-services" },
+      { id: "mig-019", front: "7 R's of cloud migration?", back: "Retire, Retain, Rehost (lift-shift), Relocate, Replatform (lift-tinker-shift), Repurchase (drop-shop), Refactor/Re-architect.", tags: ["migration", "strategy"], domain: 2, relatedNoteSlug: "migration-services" },
+      { id: "mig-020", front: "Storage Gateway types?", back: "S3 File Gateway (NFS/SMB → S3), FSx File Gateway (SMB → FSx Windows), Volume Gateway (iSCSI → S3/EBS snapshots), Tape Gateway (VTL → S3 Glacier).", tags: ["storage-gateway", "hybrid"], domain: 2, relatedNoteSlug: "migration-services" },
+      { id: "mig-021", front: "Volume Gateway modes?", back: "Stored mode: full data on-premises, async backup to S3. Cached mode: primary data in S3, frequently accessed data cached locally.", tags: ["storage-gateway", "volume"], domain: 2, relatedNoteSlug: "migration-services" },
+      { id: "mig-022", front: "DMS multi-AZ deployment?", back: "Provides HA by maintaining a synchronous standby replica in a different AZ. Automatic failover with no data loss.", tags: ["dms", "ha"], domain: 2, relatedNoteSlug: "migration-services" },
+      { id: "mig-023", front: "Snowball Edge OpsHub?", back: "GUI application to manage Snow Family devices. Launch EC2 instances, manage storage, monitor device status from a local dashboard.", tags: ["snow", "management"], domain: 2, relatedNoteSlug: "migration-services" },
+      { id: "mig-024", front: "DataSync task scheduling?", back: "Tasks can be scheduled to run at specific intervals (hourly, daily, weekly). Supports incremental transfers — only changed data is moved.", tags: ["datasync", "scheduling"], domain: 2, relatedNoteSlug: "migration-services" },
+      { id: "mig-025", front: "When to use DMS vs DataSync?", back: "DMS: database migration with schema conversion. DataSync: file/object storage migration (NFS, SMB, HDFS → S3/EFS/FSx).", tags: ["dms", "datasync"], domain: 2, relatedNoteSlug: "migration-services" },
+    ],
+  },
+
+  /* ───────────────────────────────────────────────
+   * 8. ANALYTICS SERVICES (25 cards)
+   * ─────────────────────────────────────────────── */
+  {
+    slug: "analytics-services",
+    title: "Dịch vụ Analytics",
+    summary: "Athena, Glue, Redshift, EMR và các công cụ phân tích dữ liệu.",
+    topic: "Integration",
+    cards: [
+      { id: "ana-001", front: "Amazon Athena purpose?", back: "Serverless interactive query service. Run SQL queries directly on data in S3. Pay per query ($5/TB scanned). No infrastructure to manage.", tags: ["athena", "serverless"], domain: 3, relatedNoteSlug: "s3-deep-dive" },
+      { id: "ana-002", front: "How to reduce Athena query costs?", back: "Use columnar formats (Parquet, ORC), partition data, compress files, and use larger files (>128 MB) to reduce scanning.", tags: ["athena", "cost"], domain: 4, relatedNoteSlug: "s3-deep-dive" },
+      { id: "ana-003", front: "Athena Federated Query?", back: "Query data across S3, DynamoDB, RDS, Redshift, CloudWatch Logs, and on-premises sources using Lambda-based data source connectors.", tags: ["athena", "federation"], domain: 3, relatedNoteSlug: "s3-deep-dive" },
+      { id: "ana-004", front: "AWS Glue purpose?", back: "Serverless ETL (Extract, Transform, Load) service. Discovers data schema (Glue Crawler), catalogs metadata (Glue Data Catalog), and runs Spark/Python ETL jobs.", tags: ["glue", "etl"], domain: 3, relatedNoteSlug: "s3-deep-dive" },
+      { id: "ana-005", front: "Glue Data Catalog role?", back: "Central metadata repository. Stores table definitions, schemas, and partition info. Used by Athena, Redshift Spectrum, EMR, and Lake Formation.", tags: ["glue", "catalog"], domain: 3, relatedNoteSlug: "s3-deep-dive" },
+      { id: "ana-006", front: "Glue Crawler function?", back: "Automatically scans data sources (S3, RDS, DynamoDB), infers schema, and populates the Glue Data Catalog with table definitions.", tags: ["glue", "crawler"], domain: 3, relatedNoteSlug: "s3-deep-dive" },
+      { id: "ana-007", front: "Glue Job Bookmarks?", back: "Track previously processed data to avoid reprocessing. Enables incremental ETL — only new/changed data is processed in subsequent runs.", tags: ["glue", "etl"], domain: 3, relatedNoteSlug: "s3-deep-dive" },
+      { id: "ana-008", front: "Amazon Redshift purpose?", back: "Petabyte-scale cloud data warehouse. Columnar storage, massively parallel processing (MPP). SQL-based analytics on structured data.", tags: ["redshift", "warehouse"], domain: 3, relatedNoteSlug: "s3-deep-dive" },
+      { id: "ana-009", front: "Redshift Spectrum?", back: "Query exabytes of data in S3 directly from Redshift without loading. Uses Redshift SQL and Glue Data Catalog for schema.", tags: ["redshift", "spectrum"], domain: 3, relatedNoteSlug: "s3-deep-dive" },
+      { id: "ana-010", front: "Redshift Serverless vs Provisioned?", back: "Serverless: auto-scales, pay per RPU-hour, no cluster management. Provisioned: fixed node count, better for predictable workloads.", tags: ["redshift", "serverless"], domain: 4, relatedNoteSlug: "s3-deep-dive" },
+      { id: "ana-011", front: "Redshift concurrency scaling?", back: "Automatically adds transient clusters to handle burst read queries. Pay per-second only when active. Maintains consistent query performance.", tags: ["redshift", "scaling"], domain: 3, relatedNoteSlug: "s3-deep-dive" },
+      { id: "ana-012", front: "Redshift AQUA (Advanced Query Accelerator)?", back: "Hardware-accelerated cache that pushes filtering and aggregation to the storage layer. Speeds up queries up to 10x.", tags: ["redshift", "performance"], domain: 3, relatedNoteSlug: "s3-deep-dive" },
+      { id: "ana-013", front: "Amazon EMR purpose?", back: "Managed big data platform running Apache Spark, Hive, HBase, Presto, Flink. Process vast amounts of data across EC2, EKS, or serverless.", tags: ["emr", "big-data"], domain: 3, relatedNoteSlug: "s3-deep-dive" },
+      { id: "ana-014", front: "EMR node types?", back: "Primary (master): manages cluster. Core: runs tasks + stores HDFS data. Task: runs tasks only, no storage (good for Spot instances).", tags: ["emr", "architecture"], domain: 3, relatedNoteSlug: "ec2-essentials" },
+      { id: "ana-015", front: "EMR Serverless?", back: "Run Spark and Hive without managing clusters. Auto-scales workers. Pay for resources consumed during job execution only.", tags: ["emr", "serverless"], domain: 4, relatedNoteSlug: "s3-deep-dive" },
+      { id: "ana-016", front: "Amazon Kinesis Data Firehose purpose?", back: "Fully managed service to load streaming data into S3, Redshift, OpenSearch, Splunk, or HTTP endpoints. Near real-time (60s buffer).", tags: ["kinesis", "firehose"], domain: 3, relatedNoteSlug: "streaming-kinesis" },
+      { id: "ana-017", front: "Kinesis Data Firehose transformations?", back: "Can invoke Lambda for data transformation before delivery. Supports format conversion (JSON → Parquet/ORC) and compression (GZIP, Snappy).", tags: ["kinesis", "firehose"], domain: 3, relatedNoteSlug: "streaming-kinesis" },
+      { id: "ana-018", front: "Amazon OpenSearch Service purpose?", back: "Managed Elasticsearch/OpenSearch for log analytics, full-text search, and application monitoring. Integrates with Kinesis Firehose and CloudWatch.", tags: ["opensearch", "search"], domain: 3, relatedNoteSlug: "observability" },
+      { id: "ana-019", front: "AWS Lake Formation purpose?", back: "Simplifies building a secure data lake on S3. Centralizes permissions, data cataloging, and ETL. Fine-grained access control at column/row level.", tags: ["lake-formation", "data-lake"], domain: 1, relatedNoteSlug: "s3-deep-dive" },
+      { id: "ana-020", front: "Amazon QuickSight purpose?", back: "Serverless BI (Business Intelligence) service. Create interactive dashboards and visualizations. Uses SPICE in-memory engine for fast queries.", tags: ["quicksight", "bi"], domain: 3, relatedNoteSlug: "s3-deep-dive" },
+      { id: "ana-021", front: "Athena vs Redshift — when to use each?", back: "Athena: ad-hoc queries on S3, serverless, pay-per-query. Redshift: complex analytics on large datasets, persistent warehouse, predictable workloads.", tags: ["athena", "redshift"], domain: 3, relatedNoteSlug: "s3-deep-dive" },
+      { id: "ana-022", front: "Glue DataBrew purpose?", back: "Visual data preparation tool. Clean and normalize data without writing code. 250+ built-in transformations.", tags: ["glue", "data-prep"], domain: 3, relatedNoteSlug: "s3-deep-dive" },
+      { id: "ana-023", front: "Kinesis Data Analytics purpose?", back: "Run SQL or Apache Flink on streaming data in real-time. Detect anomalies, generate time-series analytics, and feed real-time dashboards.", tags: ["kinesis", "analytics"], domain: 3, relatedNoteSlug: "streaming-kinesis" },
+      { id: "ana-024", front: "Typical analytics pipeline on AWS?", back: "Ingest (Kinesis/S3) → Catalog (Glue Crawler) → Transform (Glue ETL) → Store (S3 data lake) → Query (Athena/Redshift) → Visualize (QuickSight).", tags: ["analytics", "pipeline"], domain: 3, relatedNoteSlug: "s3-deep-dive" },
+      { id: "ana-025", front: "Redshift data sharing?", back: "Share live data across Redshift clusters without copying. Consumer clusters can query producer data in real-time. Works cross-account.", tags: ["redshift", "sharing"], domain: 3, relatedNoteSlug: "s3-deep-dive" },
+    ],
+  },
+
+  /* ───────────────────────────────────────────────
+   * 9. SERVERLESS PATTERNS (30 cards)
+   * ─────────────────────────────────────────────── */
+  {
+    slug: "serverless-patterns",
+    title: "Serverless Patterns",
+    summary: "Lambda, API Gateway, Step Functions, EventBridge và các mẫu kiến trúc serverless.",
+    topic: "Compute",
+    cards: [
+      { id: "svl-001", front: "Classic serverless REST API pattern?", back: "API Gateway → Lambda → DynamoDB. Fully managed, auto-scaling, pay-per-use.", tags: ["lambda", "api-gateway", "dynamodb"], domain: 3, relatedNoteSlug: "lambda-serverless" },
+      { id: "svl-002", front: "Lambda execution environment lifecycle?", back: "INIT (download code, start runtime, run init code) → INVOKE (run handler) → SHUTDOWN. Cold start = full INIT; warm start = reuse existing environment.", tags: ["lambda", "cold-start"], domain: 3, relatedNoteSlug: "lambda-serverless" },
+      { id: "svl-003", front: "How to eliminate Lambda cold starts?", back: "Provisioned Concurrency (keeps N environments warm). SnapStart (Java only — snapshots initialized runtime). Smaller deployment packages also help.", tags: ["lambda", "performance"], domain: 3, relatedNoteSlug: "lambda-serverless" },
+      { id: "svl-004", front: "Lambda Layers purpose?", back: "Share common code/libraries across multiple functions. Up to 5 layers per function. Reduces deployment package size.", tags: ["lambda", "layers"], domain: 3, relatedNoteSlug: "lambda-serverless" },
+      { id: "svl-005", front: "Lambda Destinations vs DLQ?", back: "Destinations: route async invocation results (success OR failure) to SQS, SNS, Lambda, or EventBridge. DLQ: only captures failures. Destinations are recommended.", tags: ["lambda", "error-handling"], domain: 2, relatedNoteSlug: "lambda-serverless" },
+      { id: "svl-006", front: "Lambda event source mapping for streams?", back: "Polls Kinesis/DynamoDB Streams. Retries until record expires or reaches on-failure destination. Bisect Batch on Error splits failed batches.", tags: ["lambda", "streams"], domain: 2, relatedNoteSlug: "lambda-serverless" },
+      { id: "svl-007", front: "Lambda + RDS best practice?", back: "Use RDS Proxy to pool and share database connections. Prevents connection exhaustion from Lambda's concurrent scaling.", tags: ["lambda", "rds"], domain: 2, relatedNoteSlug: "lambda-serverless" },
+      { id: "svl-008", front: "API Gateway types?", back: "REST API (full features, caching, WAF, usage plans), HTTP API (simpler, cheaper, faster, JWT auth), WebSocket API (real-time two-way communication).", tags: ["api-gateway", "types"], domain: 3, relatedNoteSlug: "lambda-serverless" },
+      { id: "svl-009", front: "API Gateway caching?", back: "REST API only. Cache responses at the stage level (0.5–237 GB). TTL 0–3600 seconds. Reduces backend calls and improves latency.", tags: ["api-gateway", "caching"], domain: 3, relatedNoteSlug: "lambda-serverless" },
+      { id: "svl-010", front: "API Gateway throttling?", back: "Account-level: 10,000 req/s, 5,000 burst. Stage/method-level throttling configurable. Usage plans with API keys for per-client limits.", tags: ["api-gateway", "throttling"], domain: 3, relatedNoteSlug: "lambda-serverless" },
+      { id: "svl-011", front: "API Gateway authorization options?", back: "IAM (SigV4), Lambda Authorizer (custom token/request validation), Cognito User Pool Authorizer (JWT), API Key (identification, not auth).", tags: ["api-gateway", "security"], domain: 1, relatedNoteSlug: "lambda-serverless" },
+      { id: "svl-012", front: "Step Functions Standard vs Express?", back: "Standard: up to 1 year, exactly-once, $0.025/1000 transitions. Express: up to 5 minutes, at-least-once, $1/million executions + duration.", tags: ["step-functions", "types"], domain: 3, relatedNoteSlug: "step-functions-orchestration" },
+      { id: "svl-013", front: "Step Functions common state types?", back: "Task (do work), Choice (branching), Parallel (concurrent branches), Map (iterate over array), Wait (delay), Pass (transform data), Succeed/Fail.", tags: ["step-functions", "states"], domain: 3, relatedNoteSlug: "step-functions-orchestration" },
+      { id: "svl-014", front: "Step Functions error handling?", back: "Retry (with exponential backoff, max attempts) and Catch (fallback state on error). Can catch specific error types or States.ALL.", tags: ["step-functions", "errors"], domain: 2, relatedNoteSlug: "step-functions-orchestration" },
+      { id: "svl-015", front: "Step Functions SDK integrations?", back: "Direct integration with 200+ AWS services without Lambda. Example: start Glue job, put DynamoDB item, send SQS message — all as Task states.", tags: ["step-functions", "integration"], domain: 3, relatedNoteSlug: "step-functions-orchestration" },
+      { id: "svl-016", front: "EventBridge core concepts?", back: "Event Bus (receives events), Rules (match events to targets), Targets (Lambda, SQS, Step Functions, etc.), Schema Registry (event structure).", tags: ["eventbridge", "concepts"], domain: 2, relatedNoteSlug: "messaging-sqs-sns-eventbridge" },
+      { id: "svl-017", front: "EventBridge Scheduler?", back: "Serverless scheduler for one-time or recurring tasks. Replaces CloudWatch Events cron. Supports rate/cron expressions and flexible time windows.", tags: ["eventbridge", "scheduler"], domain: 3, relatedNoteSlug: "messaging-sqs-sns-eventbridge" },
+      { id: "svl-018", front: "EventBridge Pipes?", back: "Point-to-point integration between event sources and targets. Optional filtering, enrichment (Lambda), and transformation. Replaces custom Lambda glue code.", tags: ["eventbridge", "pipes"], domain: 3, relatedNoteSlug: "messaging-sqs-sns-eventbridge" },
+      { id: "svl-019", front: "Serverless file processing pattern?", back: "S3 event notification → Lambda → process file (thumbnail, virus scan, ETL). Use S3 Event Notifications or EventBridge for S3.", tags: ["lambda", "s3"], domain: 3, relatedNoteSlug: "lambda-serverless" },
+      { id: "svl-020", front: "Serverless real-time streaming pattern?", back: "Kinesis Data Streams → Lambda (event source mapping) → DynamoDB/S3. Or Kinesis → Firehose → S3/Redshift for near-real-time.", tags: ["kinesis", "lambda"], domain: 3, relatedNoteSlug: "streaming-kinesis" },
+      { id: "svl-021", front: "Saga pattern with Step Functions?", back: "Orchestrate distributed transactions across microservices. Each step has a compensating action. On failure, execute compensations in reverse order.", tags: ["step-functions", "saga"], domain: 2, relatedNoteSlug: "step-functions-orchestration" },
+      { id: "svl-022", front: "Lambda@Edge vs CloudFront Functions — when to use each?", back: "CF Functions: lightweight (URL rewrites, header manipulation, redirects). Lambda@Edge: complex logic (auth, A/B testing, origin selection, dynamic content).", tags: ["lambda", "cloudfront"], domain: 3, relatedNoteSlug: "cloudfront-deep-dive" },
+      { id: "svl-023", front: "API Gateway + Lambda proxy integration?", back: "Lambda receives the full HTTP request as event. Returns statusCode, headers, body. Simplest integration — API Gateway passes everything through.", tags: ["api-gateway", "lambda"], domain: 3, relatedNoteSlug: "lambda-serverless" },
+      { id: "svl-024", front: "DynamoDB Streams + Lambda pattern?", back: "Capture item-level changes (INSERT, MODIFY, REMOVE) and trigger Lambda for CDC, aggregation, cross-region replication, or notifications.", tags: ["dynamodb", "streams"], domain: 3, relatedNoteSlug: "dynamodb" },
+      { id: "svl-025", front: "SQS + Lambda integration?", back: "Lambda polls SQS, processes batches (1–10,000 messages). Batch window up to 5 minutes. Failed messages return to queue or go to DLQ.", tags: ["sqs", "lambda"], domain: 2, relatedNoteSlug: "messaging-sqs-sns-eventbridge" },
+      { id: "svl-026", front: "SNS + SQS fan-out pattern?", back: "SNS topic publishes to multiple SQS queues. Each queue processes independently. Decouples producers from consumers. Supports filtering.", tags: ["sns", "sqs", "fanout"], domain: 2, relatedNoteSlug: "messaging-sqs-sns-eventbridge" },
+      { id: "svl-027", front: "AppSync purpose?", back: "Managed GraphQL API service. Real-time subscriptions via WebSocket. Resolvers connect to DynamoDB, Lambda, RDS, HTTP, OpenSearch.", tags: ["appsync", "graphql"], domain: 3, relatedNoteSlug: "lambda-serverless" },
+      { id: "svl-028", front: "Lambda function URL?", back: "Built-in HTTPS endpoint for Lambda without API Gateway. Supports IAM auth or no auth. Simpler but fewer features than API Gateway.", tags: ["lambda", "url"], domain: 3, relatedNoteSlug: "lambda-serverless" },
+      { id: "svl-029", front: "Step Functions Distributed Map?", back: "Process large-scale datasets (millions of items from S3) in parallel. Up to 10,000 concurrent child executions. Ideal for batch processing.", tags: ["step-functions", "map"], domain: 3, relatedNoteSlug: "step-functions-orchestration" },
+      { id: "svl-030", front: "Serverless cost optimization strategies?", back: "Right-size Lambda memory, use Graviton (ARM), minimize cold starts, use reserved concurrency wisely, prefer HTTP API over REST API, use S3 Intelligent-Tiering.", tags: ["serverless", "cost"], domain: 4, relatedNoteSlug: "lambda-serverless" },
+    ],
+  },
+
+  /* ───────────────────────────────────────────────
+   * 10. CACHING STRATEGIES (20 cards)
+   * ─────────────────────────────────────────────── */
+  {
+    slug: "caching-strategies",
+    title: "Chiến lược Caching",
+    summary: "ElastiCache, DAX, CloudFront và các mẫu caching phổ biến.",
+    topic: "Database",
+    cards: [
+      { id: "cache-001", front: "ElastiCache Redis vs Memcached?", back: "Redis: persistence, replication, Multi-AZ, pub/sub, Lua scripting, complex data types. Memcached: simpler, multi-threaded, no persistence, horizontal scaling via sharding.", tags: ["elasticache", "redis", "memcached"], domain: 3, relatedNoteSlug: "elasticache-memorydb" },
+      { id: "cache-002", front: "ElastiCache Redis cluster mode?", back: "Cluster mode disabled: 1 shard, up to 5 replicas. Cluster mode enabled: up to 500 shards, data partitioned across shards for horizontal scaling.", tags: ["elasticache", "redis"], domain: 3, relatedNoteSlug: "elasticache-memorydb" },
+      { id: "cache-003", front: "ElastiCache Redis Multi-AZ?", back: "Automatic failover to read replica in another AZ. Promotes replica to primary. Minimal downtime. Requires at least 1 replica.", tags: ["elasticache", "ha"], domain: 2, relatedNoteSlug: "elasticache-memorydb" },
+      { id: "cache-004", front: "ElastiCache Redis Global Datastore?", back: "Cross-region replication for Redis. Active-passive with sub-second replication lag. Promotes secondary to primary for DR.", tags: ["elasticache", "global"], domain: 2, relatedNoteSlug: "elasticache-memorydb" },
+      { id: "cache-005", front: "Lazy Loading (Cache-Aside) pattern?", back: "App checks cache first. Cache miss → read from DB → write to cache. Pros: only requested data cached. Cons: cache miss penalty, stale data possible.", tags: ["caching", "pattern"], domain: 3, relatedNoteSlug: "elasticache-memorydb" },
+      { id: "cache-006", front: "Write-Through caching pattern?", back: "App writes to cache AND DB simultaneously. Pros: cache always up-to-date. Cons: write penalty, cache churn (data may never be read).", tags: ["caching", "pattern"], domain: 3, relatedNoteSlug: "elasticache-memorydb" },
+      { id: "cache-007", front: "TTL (Time-to-Live) in caching?", back: "Expiration time for cached items. Balances freshness vs performance. Short TTL = fresher data, more DB hits. Long TTL = better performance, staler data.", tags: ["caching", "ttl"], domain: 3, relatedNoteSlug: "elasticache-memorydb" },
+      { id: "cache-008", front: "DynamoDB Accelerator (DAX) purpose?", back: "In-memory cache for DynamoDB. Microsecond read latency. Fully managed, API-compatible (drop-in replacement). Write-through cache.", tags: ["dax", "dynamodb"], domain: 3, relatedNoteSlug: "dynamodb" },
+      { id: "cache-009", front: "DAX vs ElastiCache for DynamoDB?", back: "DAX: API-compatible, no code changes, item-level + query cache. ElastiCache: more flexible, supports complex data structures, requires code changes.", tags: ["dax", "elasticache"], domain: 3, relatedNoteSlug: "dynamodb" },
+      { id: "cache-010", front: "CloudFront caching behavior?", back: "Cache based on URL path patterns. Cache policies control TTL, headers, cookies, query strings forwarded. Origin request policies control what's sent to origin.", tags: ["cloudfront", "caching"], domain: 3, relatedNoteSlug: "cloudfront-deep-dive" },
+      { id: "cache-011", front: "CloudFront cache invalidation?", back: "Invalidate specific paths or wildcards (/*). First 1,000 paths/month free. Alternative: use versioned file names (e.g., style-v2.css) for instant updates.", tags: ["cloudfront", "invalidation"], domain: 3, relatedNoteSlug: "cloudfront-deep-dive" },
+      { id: "cache-012", front: "CloudFront Origin Shield?", back: "Additional caching layer between edge locations and origin. Reduces origin load by consolidating requests. Best for global audiences.", tags: ["cloudfront", "origin-shield"], domain: 3, relatedNoteSlug: "cloudfront-deep-dive" },
+      { id: "cache-013", front: "API Gateway caching?", back: "REST API only. Stage-level cache (0.5–237 GB). TTL 0–3600s (default 300s). Cache key includes full request URL. Can be invalidated per-request.", tags: ["api-gateway", "caching"], domain: 3, relatedNoteSlug: "lambda-serverless" },
+      { id: "cache-014", front: "Session store pattern with ElastiCache?", back: "Store user sessions in Redis/Memcached instead of sticky sessions. Enables stateless application servers. Any instance can serve any user.", tags: ["elasticache", "session"], domain: 2, relatedNoteSlug: "elasticache-memorydb" },
+      { id: "cache-015", front: "ElastiCache for Redis encryption?", back: "At-rest encryption (KMS). In-transit encryption (TLS). AUTH token for Redis authentication. All optional but recommended for compliance.", tags: ["elasticache", "security"], domain: 1, relatedNoteSlug: "elasticache-memorydb" },
+      { id: "cache-016", front: "Cache stampede (thundering herd) problem?", back: "Many requests hit DB simultaneously when a popular cache key expires. Solutions: staggered TTLs, lock-based refresh, pre-warming cache.", tags: ["caching", "pattern"], domain: 3, relatedNoteSlug: "elasticache-memorydb" },
+      { id: "cache-017", front: "MemoryDB for Redis purpose?", back: "Redis-compatible, durable in-memory database. Multi-AZ durability with transaction log. Use as primary database, not just cache.", tags: ["memorydb", "redis"], domain: 2, relatedNoteSlug: "elasticache-memorydb" },
+      { id: "cache-018", front: "ElastiCache Reserved Nodes?", back: "1 or 3-year commitment for significant discount (up to 55%). Same concept as EC2 Reserved Instances. Best for steady-state workloads.", tags: ["elasticache", "cost"], domain: 4, relatedNoteSlug: "cost-optimization" },
+      { id: "cache-019", front: "CloudFront signed URLs vs signed cookies?", back: "Signed URL: restrict access to individual files. Signed Cookie: restrict access to multiple files (e.g., all HLS video segments). Both use key pairs.", tags: ["cloudfront", "security"], domain: 1, relatedNoteSlug: "cloudfront-deep-dive" },
+      { id: "cache-020", front: "When NOT to cache?", back: "Highly dynamic data, write-heavy workloads, data requiring strong consistency, infrequently accessed data, or when cache adds more complexity than value.", tags: ["caching", "anti-pattern"], domain: 3, relatedNoteSlug: "elasticache-memorydb" },
+    ],
+  },
+
+  /* ───────────────────────────────────────────────
+   * 11. HYBRID CONNECTIVITY (20 cards)
+   * ─────────────────────────────────────────────── */
+  {
+    slug: "hybrid-connectivity",
+    title: "Kết nối Hybrid",
+    summary: "Direct Connect, VPN, Transit Gateway và các mẫu kết nối hybrid.",
+    topic: "Networking",
+    cards: [
+      { id: "hyb-001", front: "AWS Direct Connect (DX) purpose?", back: "Dedicated private network connection from on-premises to AWS. Consistent latency, high bandwidth (1/10/100 Gbps). Does NOT traverse the public Internet.", tags: ["direct-connect", "hybrid"], domain: 2, relatedNoteSlug: "vpc-deep-dive" },
+      { id: "hyb-002", front: "Direct Connect connection types?", back: "Dedicated: 1/10/100 Gbps physical port at DX location. Hosted: sub-1 Gbps or 1/2/5/10 Gbps via AWS Partner. Lead time: weeks to months.", tags: ["direct-connect", "types"], domain: 2, relatedNoteSlug: "vpc-deep-dive" },
+      { id: "hyb-003", front: "Direct Connect Virtual Interfaces (VIF) types?", back: "Private VIF: access VPC via private IP. Public VIF: access AWS public services (S3, DynamoDB). Transit VIF: access VPCs via Transit Gateway.", tags: ["direct-connect", "vif"], domain: 2, relatedNoteSlug: "vpc-deep-dive" },
+      { id: "hyb-004", front: "Direct Connect Gateway purpose?", back: "Connect a single DX connection to multiple VPCs across different regions. Avoids needing separate DX per region.", tags: ["direct-connect", "gateway"], domain: 2, relatedNoteSlug: "vpc-deep-dive" },
+      { id: "hyb-005", front: "Is Direct Connect encrypted by default?", back: "NO. Traffic is private but NOT encrypted. For encryption: add Site-to-Site VPN over DX, or use MACsec (Layer 2 encryption) if hardware supports it.", tags: ["direct-connect", "security"], domain: 1, relatedNoteSlug: "encryption-in-transit-patterns" },
+      { id: "hyb-006", front: "Direct Connect resiliency models?", back: "Maximum: 2 DX locations, 2 connections each. High: 2 DX locations, 1 connection each. Development: 1 location, 1 connection (no HA).", tags: ["direct-connect", "ha"], domain: 2, relatedNoteSlug: "vpc-deep-dive" },
+      { id: "hyb-007", front: "AWS Site-to-Site VPN purpose?", back: "Encrypted IPsec tunnel over the public Internet between on-premises and AWS VPC. Quick to set up (minutes). Lower cost than DX.", tags: ["vpn", "hybrid"], domain: 2, relatedNoteSlug: "vpc-deep-dive" },
+      { id: "hyb-008", front: "Site-to-Site VPN components?", back: "Virtual Private Gateway (VGW) on AWS side. Customer Gateway (CGW) on on-premises side. Two IPsec tunnels for redundancy.", tags: ["vpn", "components"], domain: 2, relatedNoteSlug: "vpc-deep-dive" },
+      { id: "hyb-009", front: "VPN CloudHub?", back: "Connect multiple on-premises sites through a single VGW. Sites can communicate with each other via the hub. Low-cost hub-and-spoke model.", tags: ["vpn", "cloudhub"], domain: 2, relatedNoteSlug: "vpc-deep-dive" },
+      { id: "hyb-010", front: "Accelerated Site-to-Site VPN?", back: "VPN traffic routed through AWS Global Accelerator edge locations. Improves performance by using AWS backbone instead of public Internet for most of the path.", tags: ["vpn", "accelerated"], domain: 3, relatedNoteSlug: "vpc-deep-dive" },
+      { id: "hyb-011", front: "Transit Gateway (TGW) purpose?", back: "Regional hub that connects VPCs, VPN, Direct Connect, and TGW peering. Simplifies network topology from mesh to hub-and-spoke.", tags: ["tgw", "networking"], domain: 2, relatedNoteSlug: "vpc-deep-dive" },
+      { id: "hyb-012", front: "Transit Gateway route tables?", back: "Each attachment can be associated with one route table. Supports multiple route tables for network segmentation (e.g., isolate prod from dev).", tags: ["tgw", "routing"], domain: 2, relatedNoteSlug: "vpc-deep-dive" },
+      { id: "hyb-013", front: "Transit Gateway peering?", back: "Connect TGWs across regions for inter-region connectivity. Static routes only (no dynamic routing). Traffic stays on AWS backbone.", tags: ["tgw", "peering"], domain: 2, relatedNoteSlug: "vpc-deep-dive" },
+      { id: "hyb-014", front: "Transit Gateway + Direct Connect?", back: "Use Transit VIF to connect DX to TGW. Single DX connection can reach all VPCs attached to the TGW. Scales better than individual Private VIFs.", tags: ["tgw", "direct-connect"], domain: 2, relatedNoteSlug: "vpc-deep-dive" },
+      { id: "hyb-015", front: "DX + VPN backup pattern?", back: "Primary: Direct Connect for consistent performance. Backup: Site-to-Site VPN over Internet for failover. BGP handles automatic failover.", tags: ["direct-connect", "vpn", "ha"], domain: 2, relatedNoteSlug: "vpc-deep-dive" },
+      { id: "hyb-016", front: "Transit Gateway Network Manager?", back: "Global view of your private network. Monitors SD-WAN, VPN, and DX connections. Visualizes network topology and events on a dashboard.", tags: ["tgw", "monitoring"], domain: 2, relatedNoteSlug: "vpc-deep-dive" },
+      { id: "hyb-017", front: "Client VPN purpose?", back: "Managed OpenVPN-based service for remote user access to AWS VPCs and on-premises networks. Supports SAML 2.0 federated authentication.", tags: ["vpn", "client"], domain: 1, relatedNoteSlug: "vpc-deep-dive" },
+      { id: "hyb-018", front: "DX LAG (Link Aggregation Group)?", back: "Bundle multiple DX connections (same bandwidth, same location) into a single logical connection. Increases bandwidth and provides redundancy.", tags: ["direct-connect", "lag"], domain: 2, relatedNoteSlug: "vpc-deep-dive" },
+      { id: "hyb-019", front: "Transit Gateway Connect?", back: "Native support for SD-WAN appliances. Uses GRE tunnel + BGP. Higher bandwidth than VPN (up to 5 Gbps per Connect peer, 4 peers = 20 Gbps).", tags: ["tgw", "sd-wan"], domain: 3, relatedNoteSlug: "vpc-deep-dive" },
+      { id: "hyb-020", front: "When to choose DX vs VPN vs TGW?", back: "DX: consistent latency, high bandwidth, compliance. VPN: quick setup, encrypted, lower cost. TGW: many VPCs/connections at scale. Often combined.", tags: ["hybrid", "decision"], domain: 2, relatedNoteSlug: "vpc-deep-dive" },
+    ],
+  },
+];
+
+export const ALL_CARDS: Flashcard[] = decks.flatMap((d) =>
+  d.cards.map((c) => ({ ...c, tags: [...(c.tags ?? []), d.slug] }))
+);
